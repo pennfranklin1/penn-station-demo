@@ -1,26 +1,26 @@
     :root {
-      /* Penn Franklin Brand - Dark Mode */
-      --bg-primary: #0F1F2E;
-      --bg-secondary: #142636;
-      --bg-tertiary: #1A2B3C;
-      --bg-elevated: #213344;
-      --bg-hover: #2A3D4F;
-      --border: #2A3D4F;
-      --border-subtle: #1E3248;
-      --text-primary: #F5F1E8;
-      --text-secondary: #C9C3B8;
-      --text-muted: #7A8B9A;
-      --accent: #B8976C;
-      --accent-hover: #D4B896;
-      --accent-subtle: rgba(184, 151, 108, 0.15);
-      --success: #3D7A5A;
-      --success-subtle: rgba(61, 122, 90, 0.2);
-      --warning: #C4883A;
-      --warning-subtle: rgba(196, 136, 58, 0.2);
-      --error: #A54242;
-      --penn-navy: #1E3A5F;
-      --penn-gold: #B8976C;
-      --penn-gold-subtle: rgba(184, 151, 108, 0.15);
+      /* Your Mobile Marine - Light Theme */
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --bg-hover: #e2e8f0;
+      --border: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-subtle: rgba(2, 132, 199, 0.1);
+      --success: #16a34a;
+      --success-subtle: rgba(22, 163, 74, 0.1);
+      --warning: #d97706;
+      --warning-subtle: rgba(217, 119, 6, 0.1);
+      --error: #dc2626;
+      --penn-navy: #0c4a6e;
+      --penn-gold: #0284c7;
+      --penn-gold-subtle: rgba(2, 132, 199, 0.1);
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg-primary); color: var(--text-primary); height: 100vh; overflow: hidden; }
@@ -301,7 +301,7 @@
       }
       
       .header { padding: 0 12px; }
-      .logo span:not(.logo-icon) { display: none; }
+      .logo .logo-badge { display: none; }
       .datetime { display: none; }
       
       .main { border-right: none; }
@@ -759,10 +759,15 @@
 }
 
 .sidebar-project {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 8px 12px;
   font-size: 13px;
+  font-weight: 400;
   color: var(--text-secondary);
   border-radius: 6px;
+  transition: background 0.15s ease;
 }
 
 .sidebar-project:hover {
@@ -774,4 +779,90 @@
   text-align: center;
   color: var(--text-muted);
   font-size: 13px;
+}
+
+/* Agent Activity Styles */
+.agents-container {
+  padding: 16px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.agents-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.agents-header h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.agents-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.agent-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: var(--bg-tertiary);
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+}
+
+.agent-status {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.agent-status.running {
+  background: var(--accent);
+  animation: pulse 1.5s infinite;
+}
+
+.agent-status.complete {
+  background: var(--success);
+}
+
+.agent-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.agent-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.agent-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.agent-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.project-count {
+  background: var(--accent-subtle);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
 }

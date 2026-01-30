@@ -6,15 +6,26 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <!-- v3 - modularized -->
-  <title>Penn Franklin</title>
+  <!-- Your Mobile Marine Demo -->
+  <title>Your Mobile Marine - AI Assistant</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --accent: #0284c7;
+      --accent-dim: #0369a1;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #1e293b;
+      --text-dim: #64748b;
+    }
+  </style>
 </head>
 <body>
   <div class="app">
     <header class="header">
-      <div class="logo"><img src="logo.jpg" class="logo-icon" alt="Penn" style="width:28px;height:28px;border-radius:6px;"><span>Penn Franklin</span><span style="font-size:11px;color:var(--accent);margin-left:8px;font-weight:500;">Demo</span></div>
+      <div class="logo"><span class="logo-icon" style="font-size:24px;margin-right:8px;">⚓</span><span class="logo-text">Your Mobile Marine</span><span class="logo-badge" style="font-size:11px;color:var(--accent);margin-left:8px;font-weight:500;">AI Assistant</span></div>
       <div class="header-right">
         <div class="datetime"><div class="time" id="clock">--:--</div><div class="date" id="dateDisplay">---</div></div>
         <div class="status-pill"><span class="status-dot" id="statusDot"></span><span id="statusText">Connecting</span></div>
@@ -30,11 +41,11 @@
       </div>
       <div class="panel active" id="panel-chat">
         <div class="chat-messages" id="chatMessages">
-          <div class="welcome"><img src="logo.jpg" class="welcome-icon" alt="Penn" style="width:64px;height:64px;border-radius:12px;"><div class="welcome-title" style="color:var(--accent)">Penn Franklin</div><div class="welcome-subtitle">Ready when you are.</div></div>
+          <div class="welcome"><span style="font-size:64px;">⚓</span><div class="welcome-title" style="color:var(--accent)">Your Mobile Marine</div><div class="welcome-subtitle">Your AI-powered business assistant. Ready to help!</div></div>
         </div>
         <div class="chat-input-area">
           <div class="input-wrapper">
-            <textarea class="chat-input" id="chatInput" placeholder="Talk to Penn..." rows="1"></textarea>
+            <textarea class="chat-input" id="chatInput" placeholder="Ask me anything..." rows="1"></textarea>
             <button class="send-btn" id="sendBtn">Send</button>
           </div>
         </div>
@@ -95,7 +106,7 @@
     
     <!-- Mobile elements -->
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
-    <button class="mobile-toggle" id="mobileToggle" onclick="toggleSidebar()">🪶</button>
+    <button class="mobile-toggle" id="mobileToggle" onclick="toggleSidebar()">⚓</button>
   </div>
 
   <!-- Task Update Modal -->
@@ -125,7 +136,7 @@
 
   <div class="modal-overlay" id="tokenModal">
     <div class="modal">
-      <div class="modal-title"><img src="logo.jpg" alt="" style="width:20px;height:20px;border-radius:4px;vertical-align:middle;margin-right:6px;">Connect</div>
+      <div class="modal-title"><span style="font-size:20px;margin-right:6px;">⚓</span>Connect</div>
       <div class="modal-desc">Enter gateway token</div>
       <input type="password" class="modal-input" id="tokenInput" placeholder="Token...">
       <button class="modal-btn" id="connectBtn">Connect</button>
