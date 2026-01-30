@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <!-- v3 - modularized -->
+  <title>Penn Franklin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo"><img src="logo.jpg" class="logo-icon" alt="Penn" style="width:28px;height:28px;border-radius:6px;"><span>Penn Franklin</span><span style="font-size:11px;color:var(--accent);margin-left:8px;font-weight:500;">Demo</span></div>
+      <div class="header-right">
+        <div class="datetime"><div class="time" id="clock">--:--</div><div class="date" id="dateDisplay">---</div></div>
+        <div class="status-pill"><span class="status-dot" id="statusDot"></span><span id="statusText">Connecting</span></div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="tabs">
+        <button class="tab active" data-tab="chat">💬 Chat</button>
+        <button class="tab" data-tab="files">📁 Files</button>
+        <button class="tab" data-tab="research">🔬 Research</button>
+        <button class="tab" data-tab="agents">⚡ Activity</button>
+      </div>
+      <div class="panel active" id="panel-chat">
+        <div class="chat-messages" id="chatMessages">
+          <div class="welcome"><img src="logo.jpg" class="welcome-icon" alt="Penn" style="width:64px;height:64px;border-radius:12px;"><div class="welcome-title" style="color:var(--accent)">Penn Franklin</div><div class="welcome-subtitle">Ready when you are.</div></div>
+        </div>
+        <div class="chat-input-area">
+          <div class="input-wrapper">
+            <textarea class="chat-input" id="chatInput" placeholder="Talk to Penn..." rows="1"></textarea>
+            <button class="send-btn" id="sendBtn">Send</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="panel-files">
+        <div class="files-layout">
+          <div class="file-list" id="fileList"><div class="loading">Loading...</div></div>
+          <div class="editor-wrap">
+            <div class="editor-toolbar">
+              <div class="editor-title" id="editorTitle">Select a file</div>
+              <div class="editor-btns">
+                <button class="editor-btn" id="reloadBtn">↻</button>
+                <button class="editor-btn save" id="saveBtn">Save</button>
+              </div>
+            </div>
+            <div class="editor-content">
+              <textarea class="editor-textarea" id="editorTextarea" placeholder="Select a file to edit..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="panel-research">
+        <div class="research-layout">
+          <div class="research-list" id="researchList"><div class="loading">Loading research...</div></div>
+          <div class="research-viewer">
+            <div class="research-header">
+              <div class="research-title" id="researchTitle">Select a document</div>
+              <button class="refresh-btn" onclick="loadResearch()">↻</button>
+            </div>
+            <div class="research-content" id="researchContent">
+              <div class="research-placeholder">Select a research document from the list to view it here.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="panel-agents">
+        <div class="agents-container">
+          <div class="agents-header">
+            <h3>Background Activity</h3>
+            <button class="refresh-btn" onclick="loadAgents()">↻</button>
+          </div>
+          <div class="agents-list" id="agentsList"><div class="loading">Loading agents...</div></div>
+        </div>
+      </div>
+      <div class="debug-panel" id="debugPanel" style="display:none">WS: waiting...</div>
+    </main>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-title">📋 Dashboard</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="refresh-btn" onclick="loadDashboard()">↻</button>
+          <button class="close-sidebar" onclick="closeSidebar()">✕</button>
+        </div>
+      </div>
+      <div class="sidebar-content" id="sidebarContent"><div class="loading">Loading...</div></div>
+    </aside>
+    
+    <!-- Mobile elements -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+    <button class="mobile-toggle" id="mobileToggle" onclick="toggleSidebar()">🪶</button>
+  </div>
+
+  <!-- Task Update Modal -->
+  <div class="task-modal-overlay" id="taskUpdateModal">
+    <div class="task-modal">
+      <div class="task-modal-header">
+        <div>
+          <div class="task-modal-title" id="taskModalTitle">Task Title</div>
+          <div class="task-modal-meta" id="taskModalMeta">
+            <span id="taskModalStatus">TODO</span>
+            <span id="taskModalProject">Project</span>
+            <span id="taskModalDue"></span>
+          </div>
+        </div>
+        <button class="task-modal-close" onclick="closeTaskModal()">&times;</button>
+      </div>
+      <div class="task-modal-body">
+        <div class="task-modal-label">What's the update?</div>
+        <textarea class="task-modal-input" id="taskUpdateInput" placeholder="e.g., Just texted him to set up a time..."></textarea>
+      </div>
+      <div class="task-modal-footer">
+        <button class="task-modal-btn secondary" onclick="closeTaskModal()">Cancel</button>
+        <button class="task-modal-btn primary" onclick="sendTaskUpdate()">Send Update</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="tokenModal">
+    <div class="modal">
+      <div class="modal-title"><img src="logo.jpg" alt="" style="width:20px;height:20px;border-radius:4px;vertical-align:middle;margin-right:6px;">Connect</div>
+      <div class="modal-desc">Enter gateway token</div>
+      <input type="password" class="modal-input" id="tokenInput" placeholder="Token...">
+      <button class="modal-btn" id="connectBtn">Connect</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
