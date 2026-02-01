@@ -1,30 +1,30 @@
 // Penn Station Demo v0.1 - Static Demo with Contextual Responses
 
 const DEMO_TASKS = [
-  { id: '1', title: 'Review Coronado elevations', status: 'TODO', priority: 'High', project: 'Coronado Hotel', dueDate: 'Today' },
-  { id: '2', title: 'Send LOI revisions', status: 'TODO', priority: 'High', project: 'Port Tarpon Marina', dueDate: 'Tomorrow' },
-  { id: '3', title: 'Approve CC tasting room layout', status: 'WAIT', priority: 'Medium', project: 'Cigar City' },
-  { id: '4', title: 'Schedule site visit', status: 'IN PROGRESS', priority: 'Low', project: 'Tarpon Registry' },
-  { id: '5', title: 'Follow up with city planner', status: 'WAIT', priority: 'Medium', project: 'Tarpon Registry' }
+  { id: '1', title: 'Review site plan revisions', status: 'TODO', priority: 'High', project: 'Riverside Mixed-Use', dueDate: 'Today' },
+  { id: '2', title: 'Send contractor RFP', status: 'TODO', priority: 'High', project: 'Harbor View Hotel', dueDate: 'Tomorrow' },
+  { id: '3', title: 'Finalize floor plans', status: 'WAIT', priority: 'Medium', project: 'Main Street Retail' },
+  { id: '4', title: 'Schedule client walkthrough', status: 'IN PROGRESS', priority: 'Low', project: 'Riverside Mixed-Use' },
+  { id: '5', title: 'Follow up with city planner', status: 'WAIT', priority: 'Medium', project: 'Harbor View Hotel' }
 ];
 
 const DEMO_PROJECTS = [
-  { id: '1', name: 'Tarpon Registry', status: 'Active', phase: 'Schematic Design', budget: '$4.2M' },
-  { id: '2', name: 'Port Tarpon Marina', status: 'Due Diligence', phase: 'LOI Stage', budget: 'TBD' },
-  { id: '3', name: 'Coronado Hotel', status: 'Active', phase: 'Design Development', budget: '$8.5M' },
-  { id: '4', name: 'Cigar City Tasting Room', status: 'Active', phase: 'Concept', budget: '$650K' }
+  { id: '1', name: 'Riverside Mixed-Use', status: 'Active', phase: 'Schematic Design', budget: '$4.2M' },
+  { id: '2', name: 'Harbor View Hotel', status: 'Due Diligence', phase: 'Feasibility', budget: 'TBD' },
+  { id: '3', name: 'Main Street Retail', status: 'Active', phase: 'Design Development', budget: '$1.8M' },
+  { id: '4', name: 'Waterfront Office', status: 'Active', phase: 'Concept', budget: '$650K' }
 ];
 
 const DEMO_MEETINGS = [
-  { title: 'Jeet Sync', time: 'Tuesday 2:00 PM', type: 'recurring' },
-  { title: 'Tarpon Registry - City Review', time: 'Thursday 10:00 AM', type: 'project' },
-  { title: 'Marina JV Partner Call', time: 'Friday 11:00 AM', type: 'project' }
+  { title: 'Weekly Team Sync', time: 'Tuesday 2:00 PM', type: 'recurring' },
+  { title: 'Riverside - City Review', time: 'Thursday 10:00 AM', type: 'project' },
+  { title: 'Harbor View Investor Call', time: 'Friday 11:00 AM', type: 'project' }
 ];
 
 const DEMO_EMAILS = [
-  { from: 'City of Tarpon Springs', subject: 'Re: Variance Application Status', time: '2h ago', unread: true },
-  { from: 'JV Partner (Marina)', subject: 'LOI Comments', time: '4h ago', unread: true },
-  { from: 'Contractor - Beck', subject: 'Budget Reconciliation', time: 'Yesterday', unread: false }
+  { from: 'City Planning Dept', subject: 'Re: Variance Application Status', time: '2h ago', unread: true },
+  { from: 'Investment Partner', subject: 'LOI Comments', time: '4h ago', unread: true },
+  { from: 'General Contractor', subject: 'Budget Reconciliation', time: 'Yesterday', unread: false }
 ];
 
 // Contextual response generators
@@ -35,10 +35,10 @@ const contextualResponses = {
       msg += `<strong>${p.name}</strong><br>`;
       msg += `• Status: ${p.status} | Phase: ${p.phase}<br>`;
       msg += `• Budget: ${p.budget}<br>`;
-      if (p.name === 'Tarpon Registry') msg += '• Next: City review meeting Thursday<br>';
-      if (p.name === 'Port Tarpon Marina') msg += '• Next: JV partner call scheduled<br>';
-      if (p.name === 'Coronado Hotel') msg += '• Next: Floor plans approved, working massing<br>';
-      if (p.name === 'Cigar City Tasting Room') msg += '• Next: Budgeting phase<br>';
+      if (p.name === 'Riverside Mixed-Use') msg += '• Next: City review meeting Thursday<br>';
+      if (p.name === 'Harbor View Hotel') msg += '• Next: Investor call scheduled<br>';
+      if (p.name === 'Main Street Retail') msg += '• Next: Floor plans in review<br>';
+      if (p.name === 'Waterfront Office') msg += '• Next: Budgeting phase<br>';
       msg += '<br>';
     });
     msg += '<em>Click a project in the sidebar for detailed breakdown.</em>';
@@ -72,11 +72,11 @@ const contextualResponses = {
   research: () => {
     return '<strong>🔬 Research Queue</strong><br><br>' +
       '<strong>Active Research:</strong><br>' +
-      '• Tarpon Springs zoning overlay analysis — 80% complete<br>' +
-      '• Marina comparable sales (Tampa Bay) — Ready for review<br>' +
+      '• Downtown zoning overlay analysis — 80% complete<br>' +
+      '• Comparable sales (metro area) — Ready for review<br>' +
       '• Boutique hotel RevPAR trends 2024 — In progress<br><br>' +
       '<strong>Recent Findings:</strong><br>' +
-      '• Found 3 comparable marina transactions in Pinellas County<br>' +
+      '• Found 3 comparable transactions in the market<br>' +
       '• Zoning allows 45ft height with variance path<br><br>' +
       '<em>What would you like me to dig into?</em>';
   },
@@ -274,7 +274,7 @@ function sendMessage() {
   setTimeout(() => {
     let response;
     
-    if (lowerMsg.includes('project') || lowerMsg.includes('status') || lowerMsg.includes('tarpon') || lowerMsg.includes('coronado') || lowerMsg.includes('marina')) {
+    if (lowerMsg.includes('project') || lowerMsg.includes('status') || lowerMsg.includes('riverside') || lowerMsg.includes('harbor') || lowerMsg.includes('retail')) {
       response = contextualResponses.projects();
     } else if (lowerMsg.includes('meeting') || lowerMsg.includes('calendar') || lowerMsg.includes('schedule')) {
       response = contextualResponses.meetings();
@@ -314,12 +314,12 @@ function loadResearchDemo() {
   if (!list) return;
   
   list.innerHTML = `
-    <div class="research-item active" onclick="showResearch('marina')">
-      <div class="research-item-title">Marina Comparable Sales</div>
+    <div class="research-item active" onclick="showResearch('market')">
+      <div class="research-item-title">Market Comparable Sales</div>
       <div class="research-item-meta">Jan 30, 2026</div>
     </div>
     <div class="research-item" onclick="showResearch('zoning')">
-      <div class="research-item-title">Tarpon Springs Zoning Analysis</div>
+      <div class="research-item-title">Downtown Zoning Analysis</div>
       <div class="research-item-meta">Jan 28, 2026</div>
     </div>
     <div class="research-item" onclick="showResearch('hotel')">
@@ -328,41 +328,41 @@ function loadResearchDemo() {
     </div>
   `;
   
-  showResearch('marina');
+  showResearch('market');
 }
 
-function showResearch(type = 'marina') {
+function showResearch(type = 'market') {
   const content = document.getElementById('researchContent');
   const title = document.getElementById('researchTitle');
   
   document.querySelectorAll('.research-item').forEach(el => el.classList.remove('active'));
   
-  if (type === 'marina') {
-    if (title) title.textContent = 'Marina Comparable Sales - Tampa Bay';
+  if (type === 'market') {
+    if (title) title.textContent = 'Market Comparable Sales Analysis';
     if (content) content.innerHTML = `
-      <h1>Marina Comparable Sales Analysis</h1>
+      <h1>Comparable Sales Analysis</h1>
       <p><em>Research compiled overnight by Penn</em></p>
-      <h2>Recent Transactions (Pinellas County)</h2>
+      <h2>Recent Transactions</h2>
       <ul>
-        <li><strong>Clearwater Marina:</strong> $4.2M (2024) — 45 slips, $93K/slip</li>
-        <li><strong>Dunedin Harbor:</strong> $2.8M (2023) — 32 slips, $87K/slip</li>
-        <li><strong>Palm Harbor Marina:</strong> $5.1M (2024) — 52 slips, $98K/slip</li>
+        <li><strong>Downtown Office:</strong> $4.2M (2024) — 25,000 SF, $168/SF</li>
+        <li><strong>Waterfront Retail:</strong> $2.8M (2023) — 12,000 SF, $233/SF</li>
+        <li><strong>Mixed-Use Building:</strong> $5.1M (2024) — 30,000 SF, $170/SF</li>
       </ul>
       <h2>Key Metrics</h2>
       <ul>
-        <li>Average price per slip: $92K (up 15% YoY)</li>
+        <li>Average price per SF: $185 (up 12% YoY)</li>
         <li>Cap rates: 6-8% typical</li>
-        <li>Fuel revenue premium: +20% valuation</li>
+        <li>Mixed-use premium: +15% valuation</li>
       </ul>
       <h2>Recommendation</h2>
-      <p>Port Tarpon at 60 slips could justify <strong>$5.5-6M valuation</strong> with service operation.</p>
+      <p>Subject property could justify <strong>$175-190/SF</strong> based on location and condition.</p>
       <hr>
       <p><em>This is sample research. Your Penn compiles real research based on your business needs.</em></p>
     `;
   } else if (type === 'zoning') {
-    if (title) title.textContent = 'Tarpon Springs Zoning Analysis';
+    if (title) title.textContent = 'Downtown Zoning Analysis';
     if (content) content.innerHTML = `
-      <h1>Tarpon Springs Zoning Overlay</h1>
+      <h1>Downtown Zoning Overlay</h1>
       <p><em>Research compiled by Penn</em></p>
       <h2>Current Zoning: C-2 Commercial</h2>
       <ul>
@@ -384,7 +384,7 @@ function showResearch(type = 'marina') {
   } else if (type === 'hotel') {
     if (title) title.textContent = 'Boutique Hotel RevPAR Trends';
     if (content) content.innerHTML = `
-      <h1>Boutique Hotel Performance - Florida Gulf Coast</h1>
+      <h1>Boutique Hotel Market Performance</h1>
       <p><em>Market research compiled by Penn</em></p>
       <h2>2024 Performance</h2>
       <ul>
@@ -394,12 +394,12 @@ function showResearch(type = 'marina') {
       </ul>
       <h2>Comparable Properties</h2>
       <ul>
-        <li>Epicurean Hotel, Tampa: RevPAR $198</li>
-        <li>Fenway Hotel, Dunedin: RevPAR $165</li>
-        <li>Bellwether Beach, St Pete: RevPAR $182</li>
+        <li>Urban boutique (50 keys): RevPAR $198</li>
+        <li>Waterfront boutique (35 keys): RevPAR $165</li>
+        <li>Historic district boutique (42 keys): RevPAR $182</li>
       </ul>
-      <h2>Tarpon Registry Projection</h2>
-      <p>With unique positioning in Tarpon Springs: <strong>$155-175 RevPAR</strong> achievable Year 1.</p>
+      <h2>Projection</h2>
+      <p>With unique market positioning: <strong>$155-175 RevPAR</strong> achievable Year 1.</p>
     `;
   }
 }
